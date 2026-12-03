@@ -1,9 +1,14 @@
 let boxes = document.querySelectorAll(".box");
 let reset_btn = document.querySelector(".reset-btn");
+let resetScoresBtn = document.querySelector(".reset-scores-btn");
 let newgamebtn = document.querySelector("#new-btn");
 let msgcontainer = document.querySelector(".msg-container");
 let msg = document.querySelector("#msg");
+let xScoreDisplay = document.querySelector("#x-score");
+let oScoreDisplay = document.querySelector("#o-score");
 let count = 1;
+let xScore = 0;
+let oScore = 0;
 
 let turnO = true;
 const winPatterns = [
@@ -24,13 +29,6 @@ const resetgame = () => {
 };
 boxes.forEach((box) => {
   box.addEventListener("click", () => {
-    if (count == 9) {
-      msg.innerText = "Match Draw";
-      msgcontainer.classList.remove("hide");
-      disablebox();
-      count = 0;
-    }
-    count++;
     if (turnO) {
       box.innerText = "X";
       box.style.color = "#355070";
@@ -41,7 +39,15 @@ boxes.forEach((box) => {
       turnO = true;
     }
     box.disabled = true; //disable button
-    checkWinner();
+    if (!checkWinner()) {
+      if (count === 9) {
+        msg.innerText = "Match Draw";
+        msgcontainer.classList.remove("hide");
+        disablebox();
+      } else {
+        count++;
+      }
+    }
   });
 });
 const disablebox = () => {
@@ -59,6 +65,13 @@ const showWinner = (winner) => {
   msg.innerText = `Congratulations, Winner is ${winner}`;
   msgcontainer.classList.remove("hide");
   disablebox();
+  if (winner === "X") {
+    xScore++;
+    xScoreDisplay.innerText = xScore;
+  } else {
+    oScore++;
+    oScoreDisplay.innerText = oScore;
+  }
 };
 const checkWinner = () => {
   for (let pattern of winPatterns) {
@@ -69,9 +82,17 @@ const checkWinner = () => {
     if (pos1val != "" && pos2val != "" && pos3val != "") {
       if (pos1val == pos2val && pos2val == pos3val) {
         showWinner(pos1val);
+        return true;
       }
     }
   }
+  return false;
 };
 newgamebtn.addEventListener("click", resetgame);
 reset_btn.addEventListener("click", resetgame);
+resetScoresBtn.addEventListener("click", () => {
+  xScore = 0;
+  oScore = 0;
+  xScoreDisplay.innerText = xScore;
+  oScoreDisplay.innerText = oScore;
+});

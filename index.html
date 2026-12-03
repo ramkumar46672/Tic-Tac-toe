@@ -13,7 +13,17 @@
    <p id="msg">Winner</p>
    <button id="new-btn">New Game</button>
   </div>
-     <h1 style="margin: 40px; font-size: 80px;">Tic Tac Toe</h1>
+     <h1>Tic Tac Toe</h1>
+       <section class="scoreboard" aria-label="Win scores">
+        <div class="score-card">
+          <span class="score-player">X Wins</span>
+          <span class="score-value" id="x-score" aria-live="polite">0</span>
+        </div>
+        <div class="score-card">
+          <span class="score-player">O Wins</span>
+          <span class="score-value" id="o-score" aria-live="polite">0</span>
+        </div>
+       </section>
        <div class="container">
         <div class="game">
        <button class="box"></button>
@@ -28,6 +38,7 @@
     </div>
     </div>
     <button class="reset-btn">Reset Game</button>
+    <button class="reset-scores-btn" type="button">Reset Scores</button>
    </main>
   
    <script src="app.js"></script>
